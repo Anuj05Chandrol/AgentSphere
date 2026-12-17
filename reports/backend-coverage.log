@@ -1,0 +1,62 @@
+{"requestId":"4c55286a-18ce-44a5-b12e-4126d5ef0f4a","method":"POST","route":"/auth/register","status":201,"ms":48}
+{"requestId":"6563168e-483a-47a4-a17e-0685ae919717","method":"GET","route":"/me","status":200,"ms":1}
+{"requestId":"d3b8b2a2-09a2-4dd4-90ca-6fc34a232a08","method":"POST","route":"/auth/register","status":201,"ms":26}
+{"requestId":"a0e89603-ca45-41ef-b06f-af710573bb03","method":"GET","route":"/me","status":200,"ms":1}
+{"requestId":"292da24f-f1ff-4bcb-903b-800017cd80fb","method":"POST","route":"/auth/register","status":201,"ms":26}
+{"requestId":"1dca1af9-a1bb-4409-b85f-e1d1aec5ecf4","method":"GET","route":"/me","status":200,"ms":1}
+{"requestId":"805b14b0-8cfb-470c-86d9-184dcc7d46e0","method":"POST","route":"/members","status":204,"ms":2}
+{"requestId":"a113c783-c32d-4664-987b-62b9b54af54c","method":"POST","route":"/resources/:kind","status":201,"ms":2}
+{"requestId":"8fe31d16-f701-4eac-a044-f325e6f184c6","method":"GET","status":401,"ms":1}
+{"requestId":"c43d1eef-45c5-48d0-aca7-914bcdc9c9b1","method":"GET","status":404,"ms":1}
+{"requestId":"79529bc8-816d-4dde-af7d-ee1d3d0c83c0","method":"GET","route":"/resources/:kind/:id","status":404,"ms":1}
+{"requestId":"f35becc2-fa56-42f0-aa28-2a3d664d527a","method":"GET","status":404,"ms":1}
+{"requestId":"064e2c5d-27a1-4825-9ef7-2f2ce20ece2b","method":"GET","route":"/audit","status":403,"ms":1}
+✔ authentication and cross-tenant isolation (148.3099ms)
+{"requestId":"acc4749b-c0eb-419b-bd35-cabfe88f8a2a","method":"POST","route":"/resources/:kind","status":400,"ms":2}
+✔ rejects malformed and oversized workflows (4.673ms)
+{"requestId":"dc70a94e-e14a-45af-94c8-4a16a0f7f506","method":"POST","route":"/resources/:kind","status":201,"ms":1}
+{"requestId":"a51f65e0-d8df-4b4a-a98e-b21a2f6f9b47","method":"POST","route":"/execute/:kind/:id","status":202,"ms":2}
+{"requestId":"bad34588-a9e3-4c09-8b17-6b0b26ee2fed","method":"POST","route":"/execute/:kind/:id","status":202,"ms":1}
+{"requestId":"976b7ea0-9473-44fa-883d-a3ef14ff4547","method":"GET","route":"/approvals","status":200,"ms":1}
+{"requestId":"7790ce4c-7746-45a8-8319-ee6e98e68000","method":"POST","route":"/approvals/:id/:position","status":403,"ms":0}
+{"requestId":"999a24c5-101e-4b56-8c2b-f7ab58c9e4d0","method":"POST","route":"/approvals/:id/:position","status":204,"ms":1}
+{"requestId":"072bb2f0-55b7-4458-84c0-968a38b7ed06","method":"POST","route":"/approvals/:id/:position","status":409,"ms":1}
+{"requestId":"2a7aa218-d283-483e-adf5-25b65491e8d5","method":"GET","route":"/executions/:id","status":200,"ms":1}
+✔ approval resumes a persisted run and retries return the same execution (20.2302ms)
+{"requestId":"ea65a311-5412-41f3-9998-120e6d669611","method":"POST","route":"/resources/:kind","status":201,"ms":1}
+{"requestId":"7ad55b65-17e4-40e8-9244-891416840191","method":"POST","route":"/resources/:kind","status":201,"ms":1}
+{"requestId":"5289b9d0-9f3a-428f-ba67-f59cd6241265","method":"POST","route":"/execute/:kind/:id","status":202,"ms":1}
+{"requestId":"0fef244b-dcf5-4d97-ac0b-e886cdfc95bc","method":"GET","route":"/executions/:id","status":200,"ms":1}
+{"requestId":"dc259c46-c27d-405e-87dd-f3b3f4737372","method":"PATCH","route":"/usage","status":204,"ms":1}
+{"requestId":"a0617369-1b16-4776-b0e2-d92175fbb1a9","method":"POST","route":"/execute/:kind/:id","status":202,"ms":1}
+{"requestId":"46323bd2-e5bf-4ce1-acfb-0d0a2f09c779","method":"GET","route":"/executions/:id","status":200,"ms":0}
+✔ tool allowlist and quota stop execution before side effects (18.0465ms)
+{"requestId":"720d56d9-a3e5-4701-83c3-d7706b4b67c1","method":"POST","route":"/resources/:kind","status":201,"ms":1}
+{"requestId":"bb64b25d-1925-4907-8f20-2a02746a22c1","method":"PUT","route":"/tools/:id/secret","status":403,"ms":0}
+{"requestId":"1582852b-8627-4a9d-adb3-631333dc7f9e","method":"PUT","route":"/tools/:id/secret","status":204,"ms":1}
+{"requestId":"0b1b9afa-f217-4eb7-85f4-c7afb35077b2","method":"GET","route":"/resources/:kind/:id","status":200,"ms":1}
+✔ credential storage encrypts values and omits them from resource responses (10.9064ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 826.2941
+ℹ start of coverage report
+ℹ -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ file         | line % | branch % | funcs % | uncovered lines
+ℹ -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ backend      |        |          |         | 
+ℹ  src         |        |          |         | 
+ℹ   api.ts     |  59.16 |    72.60 |   50.88 | 47-49 89-92 95-96 102-110 119-120 123-130 138-139 145-148 156-157 160-161 164-173 176-184 187-188 204-212 215-219 245-257 260 263-280 296-313 316-331 334-339 342-343 354-355 365-382 385-394 425-430 440-441
+ℹ   auth.ts    |  82.50 |    55.56 |   80.00 | 7-11 31-32
+ℹ   db.ts      |  66.20 |    83.33 |   80.00 | 12-35
+ℹ   engine.ts  |  66.07 |    48.57 |   55.56 | 6-17 19-28 69-70 72-73 94 97-98 100-108
+ℹ   openapi.ts | 100.00 |   100.00 |  100.00 | 
+ℹ   policy.ts  |  91.67 |    72.22 |  100.00 | 20-21 32
+ℹ -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ all files    |  66.41 |    68.94 |   61.29 | 
+ℹ -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ end of coverage report

@@ -1,0 +1,3 @@
+ assessment9-postgres-1 Copying assessment9-postgres-1:/var/lib/postgresql/data/agentsphere-20261205071050848.dump to data/backups/agentsphere-20261205071050848.dump
+ assessment9-postgres-1 Copied assessment9-postgres-1:/var/lib/postgresql/data/agentsphere-20261205071050848.dump to data/backups/agentsphere-20261205071050848.dump
+PostgreSQL snapshot restored into an isolated database. Core organizations recovered: 3

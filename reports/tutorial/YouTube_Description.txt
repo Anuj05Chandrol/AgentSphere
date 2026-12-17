@@ -1,0 +1,17 @@
+Title: AgentSphere Tutorial | Build and Run a Multi-Tenant AI Workflow App
+
+Walk through AgentSphere's local architecture and see how to create an agent, index knowledge, publish a prompt revision, approve a workflow, and inspect the execution trace. The demo uses synthetic data and the local mock model.
+
+Chapters
+00:00 Project tour
+00:25 Run the project
+00:54 Architecture
+01:26 Build an agent
+01:53 Add knowledge
+02:25 Review prompt changes
+02:54 Run a workflow
+03:21 Approve and inspect
+03:46 Secure and operate
+04:15 Verify the build
+
+Companion guide: AgentSphere_Build_Guide.pdf

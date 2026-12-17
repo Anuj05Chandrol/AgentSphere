@@ -1,0 +1,147 @@
+ Image assessment9-processor Building 
+ Image assessment9-api Building 
+ Image assessment9-worker Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.39kB done
+#1 DONE 0.0s
+
+#2 [processor internal] load build definition from Dockerfile
+#2 transferring dockerfile: 275B done
+#2 DONE 0.0s
+
+#3 [api internal] load build definition from Dockerfile
+#3 transferring dockerfile: 234B 0.0s done
+#3 DONE 0.0s
+
+#4 [api internal] load metadata for docker.io/library/node:24-bookworm-slim
+#4 DONE 0.9s
+
+#5 [api internal] load .dockerignore
+#5 transferring context: 53B done
+#5 DONE 0.0s
+
+#6 [processor internal] load metadata for docker.io/library/python:3.11-slim
+#6 DONE 0.9s
+
+#7 [processor internal] load .dockerignore
+#7 transferring context: 90B done
+#7 DONE 0.0s
+
+#8 [processor internal] load build context
+#8 transferring context: 103B done
+#8 DONE 0.0s
+
+#9 [worker 1/6] FROM docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#9 resolve docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 0.0s done
+#9 DONE 0.0s
+
+#10 [api internal] load build context
+#10 transferring context: 1.83kB 0.0s done
+#10 DONE 0.0s
+
+#11 [worker 3/6] COPY package*.json ./
+#11 CACHED
+
+#12 [worker 2/6] WORKDIR /app
+#12 CACHED
+
+#13 [api 4/6] RUN npm ci --omit=dev
+#13 CACHED
+
+#14 [processor 1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#14 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#14 DONE 0.0s
+
+#15 [processor 2/5] WORKDIR /app
+#15 CACHED
+
+#16 [processor 3/5] COPY requirements.txt ./
+#16 CACHED
+
+#17 [processor 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#17 CACHED
+
+#18 [processor 5/5] COPY processor/main.py ./processor/main.py
+#18 CACHED
+
+#19 [api 5/6] COPY src ./src
+#19 DONE 0.0s
+
+#20 [processor] exporting to image
+#20 exporting layers done
+#20 exporting manifest sha256:cbba11d3cc4934cb01a190007229f094e9a1a5772e66140068a6e4ee6d54d47d done
+#20 exporting config sha256:2f7e6ca7ae5f7ed2b6cafe0b8606c7eaebefc9184b14bc024e6f037d29b8da3b done
+#20 exporting attestation manifest sha256:5a6652e87d1acac4a3e8f8de64c6f845699c65981d91dac18b1cc0bfc364f94d 0.0s done
+#20 exporting manifest list sha256:e0e2edabdbfc62114483d417cc92625ba149097fbf16666f8ae9d8aef63c5e4f
+#20 exporting manifest list sha256:e0e2edabdbfc62114483d417cc92625ba149097fbf16666f8ae9d8aef63c5e4f 0.0s done
+#20 naming to docker.io/library/assessment9-processor:latest done
+#20 unpacking to docker.io/library/assessment9-processor:latest done
+#20 DONE 0.1s
+
+#21 [api 6/6] COPY migrations ./migrations
+#21 DONE 0.1s
+
+#22 [api] exporting to image
+#22 exporting layers 0.2s done
+#22 ...
+
+#23 [processor] resolving provenance for metadata file
+#23 DONE 0.0s
+
+#22 [api] exporting to image
+#22 exporting manifest sha256:512e81d8db597d9b1013d3cfcc9904e0f4f20b67fd034f2f82bb779460e70445 0.0s done
+#22 exporting config sha256:e90038ac9ebb337885922359ca79904971e99ac067c1265de84841fb2773831d 0.0s done
+#22 exporting attestation manifest sha256:0f575f152f890dcb1e4290c858864ab77d1e3f98e567f43792c35740c8b2b286
+#22 exporting attestation manifest sha256:0f575f152f890dcb1e4290c858864ab77d1e3f98e567f43792c35740c8b2b286 0.0s done
+#22 exporting manifest list sha256:ade135fb8c472a68c91b08e108c01d29241e8bbd23770187ef060726142c4ca8 0.0s done
+#22 naming to docker.io/library/assessment9-api:latest done
+#22 unpacking to docker.io/library/assessment9-api:latest 0.0s done
+#22 DONE 0.4s
+
+#24 [worker] exporting to image
+#24 exporting layers 0.2s done
+#24 exporting manifest sha256:16699a1321acef3e30e29b565402df18bca851fc1a349f80f51ed03ea0809849 0.0s done
+#24 exporting config sha256:21220bc3d2c3c95aeb33b72489f521911fb3a79d00bb2f99f88b23c9297e7c97 0.0s done
+#24 exporting attestation manifest sha256:92546968c41b40d08bf8033b518cb825bd6f52da243b0653f8a87ad3f41f37e4 0.0s done
+#24 exporting manifest list sha256:f10e204da07ef20989267655fd10749bf362ce42035f497e6f80100c02f2a1f1 0.0s done
+#24 naming to docker.io/library/assessment9-worker:latest done
+#24 unpacking to docker.io/library/assessment9-worker:latest 0.0s done
+#24 DONE 0.3s
+
+#25 [api] resolving provenance for metadata file
+#25 DONE 0.1s
+
+#26 [worker] resolving provenance for metadata file
+#26 DONE 0.0s
+ Image assessment9-processor Built 
+ Image assessment9-api Built 
+ Image assessment9-worker Built 
+ Container assessment9-processor-1 Running 
+ Container assessment9-postgres-1 Running 
+ Container assessment9-redis-1 Running 
+ Container assessment9-api-1 Recreate 
+ Container assessment9-api-1 Recreated 
+ Container assessment9-worker-1 Recreate 
+ Container assessment9-worker-1 Recreated 
+ Container assessment9-postgres-1 Waiting 
+ Container assessment9-redis-1 Waiting 
+ Container assessment9-processor-1 Waiting 
+ Container assessment9-postgres-1 Healthy 
+ Container assessment9-processor-1 Healthy 
+ Container assessment9-redis-1 Healthy 
+ Container assessment9-api-1 Starting 
+ Container assessment9-api-1 Started 
+ Container assessment9-api-1 Waiting 
+ Container assessment9-api-1 Healthy 
+ Container assessment9-worker-1 Starting 
+ Container assessment9-worker-1 Started 
+ Container assessment9-processor-1 Waiting 
+ Container assessment9-api-1 Waiting 
+ Container assessment9-worker-1 Waiting 
+ Container assessment9-postgres-1 Waiting 
+ Container assessment9-redis-1 Waiting 
+ Container assessment9-api-1 Healthy 
+ Container assessment9-redis-1 Healthy 
+ Container assessment9-processor-1 Healthy 
+ Container assessment9-postgres-1 Healthy 
+ Container assessment9-worker-1 Healthy 

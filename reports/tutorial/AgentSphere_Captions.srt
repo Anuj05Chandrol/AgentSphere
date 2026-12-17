@@ -1,0 +1,219 @@
+1
+00:00:00,000 --> 00:00:06,012
+AgentSphere is a local workspace for building and running artificial intelligence agents.
+
+2
+00:00:06,012 --> 00:00:11,619
+Each organization has its own documents, prompts, workflows, and execution history.
+
+3
+00:00:11,619 --> 00:00:20,468
+This tutorial shows the working application, the technologies behind it, and the decisions that keep the different layers separate.
+
+4
+00:00:20,468 --> 00:00:25,265
+The dashboard shows counts and activity from the selected organization.
+
+5
+00:00:25,865 --> 00:00:28,554
+Open PowerShell in the project folder.
+
+6
+00:00:28,554 --> 00:00:34,427
+For first-time setup, run the compose environment script to generate local secrets.
+
+7
+00:00:34,427 --> 00:00:37,753
+Then run Docker Compose up with build and wait.
+
+8
+00:00:37,753 --> 00:00:41,150
+Seed the database with the command in the guide.
+
+9
+00:00:41,150 --> 00:00:44,547
+Open localhost on port thirteen thousand eighty.
+
+10
+00:00:44,547 --> 00:00:48,014
+Use the Atlas owner demo account from the README.
+
+11
+00:00:48,014 --> 00:00:54,100
+The sample data is synthetic, and the default model works without an external API key.
+
+12
+00:00:54,700 --> 00:01:00,056
+The browser renders a Next.js and React interface written in TypeScript.
+
+13
+00:01:00,056 --> 00:01:07,791
+TanStack Query manages server state, while React Hook Form and Zod support form handling and validation.
+
+14
+00:01:07,791 --> 00:01:12,552
+Express handles authentication, tenant scope and workflow rules.
+
+15
+00:01:12,552 --> 00:01:17,833
+Fast A P I extracts text, computes embeddings and calls model adapters.
+
+16
+00:01:17,833 --> 00:01:26,164
+PostgreSQL stores the records, P G Vector supports similarity search, and Bull M Q schedules work through Redis.
+
+17
+00:01:26,764 --> 00:01:29,901
+Open Agent Studio and select Create agent.
+
+18
+00:01:29,901 --> 00:01:36,847
+Give the agent a name and write a short instruction, such as summarize the supplied evidence.
+
+19
+00:01:36,847 --> 00:01:41,553
+Save it, open Inspect, enter a small test input, and click Run.
+
+20
+00:01:41,553 --> 00:01:43,719
+The API queues the execution.
+
+21
+00:01:43,719 --> 00:01:47,902
+Open the Executions page to inspect the persisted trace.
+
+22
+00:01:47,902 --> 00:01:53,354
+The local mock is deterministic and keeps the demonstration reproducible.
+
+23
+00:01:53,954 --> 00:01:57,590
+Open Knowledge and upload the sample release policy.
+
+24
+00:01:57,590 --> 00:02:06,539
+The processor validates the file and extracts text from supported formats including P D F, Word, Markdown, plain text and C S V.
+
+25
+00:02:06,539 --> 00:02:12,342
+It splits text into overlapping chunks and generates deterministic hash embeddings.
+
+26
+00:02:12,342 --> 00:02:14,160
+Search for release policy.
+
+27
+00:02:14,160 --> 00:02:18,285
+The result comes from matching chunks in your organization.
+
+28
+00:02:18,285 --> 00:02:25,067
+Inspect the stored chunks, or re-index the original file with another chunk size through the API.
+
+29
+00:02:25,667 --> 00:02:31,399
+In Prompt Studio, create a prompt and submit an edited version with a change summary.
+
+30
+00:02:31,399 --> 00:02:36,389
+An owner can approve the proposal, which creates a new published revision.
+
+31
+00:02:36,389 --> 00:02:39,760
+The proposal records the revision it started from.
+
+32
+00:02:39,760 --> 00:02:44,953
+If another change is published first, the stale proposal cannot overwrite it.
+
+33
+00:02:44,953 --> 00:02:49,808
+The comparison view shows the current and earlier versions side by side.
+
+34
+00:02:49,808 --> 00:02:53,652
+Restoring a previous version also uses the proposal flow.
+
+35
+00:02:54,252 --> 00:02:55,350
+Open Workflows.
+
+36
+00:02:55,350 --> 00:03:00,764
+Add an approval step, then add a model step to process the approved input.
+
+37
+00:03:00,764 --> 00:03:02,667
+Save and run the workflow.
+
+38
+00:03:02,667 --> 00:03:05,886
+The worker stores the state after each step.
+
+39
+00:03:05,886 --> 00:03:09,106
+It pauses when the approval step is reached.
+
+40
+00:03:09,106 --> 00:03:15,179
+The workflow has a twelve-step cap, and conditional branches can only skip forward.
+
+41
+00:03:15,179 --> 00:03:20,447
+Tool steps are limited to configured operations and workflow allowlists.
+
+42
+00:03:21,047 --> 00:03:25,031
+Open Approvals as an owner and review the pending request.
+
+43
+00:03:25,031 --> 00:03:27,642
+Approve it, then reopen the execution.
+
+44
+00:03:27,642 --> 00:03:32,931
+The worker resumes the remaining steps and stores the final output and trace.
+
+45
+00:03:32,931 --> 00:03:40,762
+The execution endpoint accepts an idempotency key, so retrying the same request can return the existing execution.
+
+46
+00:03:40,762 --> 00:03:45,502
+The audit log records approval decisions and other important changes.
+
+47
+00:03:46,102 --> 00:03:50,849
+The API checks membership and role before touching a tenant resource.
+
+48
+00:03:50,849 --> 00:03:55,871
+Tool credentials are encrypted, and scoped API keys are stored as hashes.
+
+49
+00:03:55,871 --> 00:04:04,678
+Usage estimates are reserved before model work, so the worker can enforce the configured token quota and simulated spending cap.
+
+50
+00:04:04,678 --> 00:04:06,122
+Billing is simulated.
+
+51
+00:04:06,122 --> 00:04:14,516
+The OpenAI adapter needs credentials for live use, and actual provider charges are outside the simulated spending control.
+
+52
+00:04:15,116 --> 00:04:24,961
+The project evidence includes backend tests, Python extraction and gateway tests, frontend component tests, and a Playwright browser journey.
+
+53
+00:04:24,961 --> 00:04:31,943
+The Compose smoke test verified tenant-filtered retrieval and completion by the Redis-backed worker.
+
+54
+00:04:31,943 --> 00:04:36,690
+SQLite and PostgreSQL backups were restored into isolated databases.
+
+55
+00:04:36,690 --> 00:04:46,605
+For a deeper walkthrough, use the companion P D F, which includes the architecture, file map, commands, and all eighteen captured screenshots.

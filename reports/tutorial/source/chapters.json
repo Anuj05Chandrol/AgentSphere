@@ -1,0 +1,62 @@
+[
+  [
+    "Project tour",
+    "overview.png",
+    "What AgentSphere does",
+    "AgentSphere is a local workspace for building and running artificial intelligence agents. Each organization has its own documents, prompts, workflows, and execution history. This tutorial shows the working application, the technologies behind it, and the decisions that keep the different layers separate. The dashboard shows counts and activity from the selected organization."
+  ],
+  [
+    "Run the project",
+    "sign-in.png",
+    "Start the local Compose profile",
+    "Open PowerShell in the project folder. For first-time setup, run the compose environment script to generate local secrets. Then run Docker Compose up with build and wait. Seed the database with the command in the guide. Open localhost on port thirteen thousand eighty. Use the Atlas owner demo account from the README. The sample data is synthetic, and the default model works without an external API key."
+  ],
+  [
+    "Architecture",
+    "",
+    "Follow one request through the stack",
+    "The browser renders a Next.js and React interface written in TypeScript. TanStack Query manages server state, while React Hook Form and Zod support form handling and validation. Express handles authentication, tenant scope and workflow rules. Fast A P I extracts text, computes embeddings and calls model adapters. PostgreSQL stores the records, P G Vector supports similarity search, and Bull M Q schedules work through Redis."
+  ],
+  [
+    "Build an agent",
+    "agent-studio.png",
+    "Configure instructions and test a run",
+    "Open Agent Studio and select Create agent. Give the agent a name and write a short instruction, such as summarize the supplied evidence. Save it, open Inspect, enter a small test input, and click Run. The API queues the execution. Open the Executions page to inspect the persisted trace. The local mock is deterministic and keeps the demonstration reproducible."
+  ],
+  [
+    "Add knowledge",
+    "knowledge-search.png",
+    "Upload, index, and retrieve source text",
+    "Open Knowledge and upload the sample release policy. The processor validates the file and extracts text from supported formats including P D F, Word, Markdown, plain text and C S V. It splits text into overlapping chunks and generates deterministic hash embeddings. Search for release policy. The result comes from matching chunks in your organization. Inspect the stored chunks, or re-index the original file with another chunk size through the API."
+  ],
+  [
+    "Review prompt changes",
+    "prompt-comparison.png",
+    "Propose, approve, and compare revisions",
+    "In Prompt Studio, create a prompt and submit an edited version with a change summary. An owner can approve the proposal, which creates a new published revision. The proposal records the revision it started from. If another change is published first, the stale proposal cannot overwrite it. The comparison view shows the current and earlier versions side by side. Restoring a previous version also uses the proposal flow."
+  ],
+  [
+    "Run a workflow",
+    "workflow-builder.png",
+    "Build a bounded sequence of steps",
+    "Open Workflows. Add an approval step, then add a model step to process the approved input. Save and run the workflow. The worker stores the state after each step. It pauses when the approval step is reached. The workflow has a twelve-step cap, and conditional branches can only skip forward. Tool steps are limited to configured operations and workflow allowlists."
+  ],
+  [
+    "Approve and inspect",
+    "approval-pending.png",
+    "Resume the run from its review checkpoint",
+    "Open Approvals as an owner and review the pending request. Approve it, then reopen the execution. The worker resumes the remaining steps and stores the final output and trace. The execution endpoint accepts an idempotency key, so retrying the same request can return the existing execution. The audit log records approval decisions and other important changes."
+  ],
+  [
+    "Secure and operate",
+    "usage-billing.png",
+    "Tenant boundaries and simulated costs",
+    "The API checks membership and role before touching a tenant resource. Tool credentials are encrypted, and scoped API keys are stored as hashes. Usage estimates are reserved before model work, so the worker can enforce the configured token quota and simulated spending cap. Billing is simulated. The OpenAI adapter needs credentials for live use, and actual provider charges are outside the simulated spending control."
+  ],
+  [
+    "Verify the build",
+    "system-health.png",
+    "Tests, health checks, and remaining scope",
+    "The project evidence includes backend tests, Python extraction and gateway tests, frontend component tests, and a Playwright browser journey. The Compose smoke test verified tenant-filtered retrieval and completion by the Redis-backed worker. SQLite and PostgreSQL backups were restored into isolated databases. For a deeper walkthrough, use the companion P D F, which includes the architecture, file map, commands, and all eighteen captured screenshots."
+  ]
+]

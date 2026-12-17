@@ -1,0 +1,204 @@
+ Image assessment9-api Building 
+ Image assessment9-worker Building 
+ Image assessment9-web Building 
+ Image assessment9-processor Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.82kB done
+#1 DONE 0.0s
+
+#2 [processor internal] load build definition from Dockerfile
+#2 transferring dockerfile: 275B 0.0s done
+#2 DONE 0.0s
+
+#3 [web internal] load build definition from Dockerfile
+#3 transferring dockerfile: 405B done
+#3 DONE 0.0s
+
+#4 [api internal] load build definition from Dockerfile
+#4 transferring dockerfile: 234B done
+#4 DONE 0.0s
+
+#5 [worker internal] load metadata for docker.io/library/node:24-bookworm-slim
+#5 ...
+
+#6 [auth] library/node:pull token for registry-1.docker.io
+#6 DONE 0.0s
+
+#7 [auth] library/python:pull token for registry-1.docker.io
+#7 DONE 0.0s
+
+#8 [processor internal] load metadata for docker.io/library/python:3.11-slim
+#8 DONE 1.8s
+
+#5 [web internal] load metadata for docker.io/library/node:24-bookworm-slim
+#5 DONE 1.7s
+
+#9 [worker internal] load .dockerignore
+#9 transferring context: 53B done
+#9 DONE 0.0s
+
+#10 [web internal] load .dockerignore
+#10 transferring context: 90B done
+#10 DONE 0.0s
+
+#11 [processor internal] load .dockerignore
+#11 transferring context: 90B done
+#11 DONE 0.0s
+
+#12 [processor internal] load build context
+#12 transferring context: 103B done
+#12 DONE 0.0s
+
+#13 [worker 1/6] FROM docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#13 resolve docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 0.0s done
+#13 DONE 0.0s
+
+#14 [worker internal] load build context
+#14 transferring context: 38.08kB 0.0s done
+#14 DONE 0.0s
+
+#15 [processor 1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#15 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#15 DONE 0.0s
+
+#16 [api 3/6] COPY package*.json ./
+#16 CACHED
+
+#17 [api 2/6] WORKDIR /app
+#17 CACHED
+
+#18 [api 4/6] RUN npm ci --omit=dev
+#18 CACHED
+
+#19 [processor 3/5] COPY requirements.txt ./
+#19 CACHED
+
+#20 [processor 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#20 CACHED
+
+#21 [processor 2/5] WORKDIR /app
+#21 CACHED
+
+#22 [processor 5/5] COPY processor/main.py ./processor/main.py
+#22 CACHED
+
+#23 [processor] exporting to image
+#23 exporting layers done
+#23 exporting manifest sha256:cbba11d3cc4934cb01a190007229f094e9a1a5772e66140068a6e4ee6d54d47d done
+#23 exporting config sha256:2f7e6ca7ae5f7ed2b6cafe0b8606c7eaebefc9184b14bc024e6f037d29b8da3b done
+#23 exporting attestation manifest sha256:e3145cd349768deaae2f33a52afb8592b739c9b20e292f141db4c850fc5b6978 0.0s done
+#23 exporting manifest list sha256:05eb008ebbdefdf9b8c52688dfc3ee0a51bd33a0e61839f452a3ad645c7f7575 0.0s done
+#23 naming to docker.io/library/assessment9-processor:latest done
+#23 unpacking to docker.io/library/assessment9-processor:latest done
+#23 DONE 0.1s
+
+#24 [worker 5/6] COPY src ./src
+#24 DONE 0.0s
+
+#25 [web internal] load build context
+#25 transferring context: 35.37kB 0.0s done
+#25 DONE 0.0s
+
+#17 [web 2/6] WORKDIR /app
+#17 CACHED
+
+#26 [web build 3/6] COPY package*.json ./
+#26 CACHED
+
+#27 [web build 4/6] RUN npm ci
+#27 CACHED
+
+#28 [web build 5/6] COPY . .
+#28 DONE 0.0s
+
+#29 [worker 6/6] COPY migrations ./migrations
+#29 DONE 0.1s
+
+#30 [api] exporting to image
+#30 ...
+
+#31 [processor] resolving provenance for metadata file
+#31 DONE 0.0s
+
+#30 [api] exporting to image
+#30 exporting layers 0.2s done
+#30 exporting manifest sha256:4ea1a879fb5063b9318f4c733f16bf0c835d962fe36ad5ea16251b0568c5119f 0.0s done
+#30 exporting config sha256:fcd3541622c2a7f9dffe1ff2b8b8c714a1c3378329de3869381b0220de7e28a8 0.0s done
+#30 exporting attestation manifest sha256:368992485e87de56ca4c0949f77cd569f3ce372247b6504cd7db35e49ae078bf 0.0s done
+#30 exporting manifest list sha256:bfeff7fc6a88b2c78fc83f7c0a83f2995aa721cac9570e283b876505c49f6659
+#30 exporting manifest list sha256:bfeff7fc6a88b2c78fc83f7c0a83f2995aa721cac9570e283b876505c49f6659 0.0s done
+#30 naming to docker.io/library/assessment9-api:latest done
+#30 unpacking to docker.io/library/assessment9-api:latest 0.0s done
+#30 DONE 0.4s
+
+#32 [worker] exporting to image
+#32 exporting layers 0.2s done
+#32 exporting manifest sha256:661d6732eb39d762b8d6eea0d14ee0cd5a4e0f7c66af1be473799a50197be9db 0.0s done
+#32 exporting config sha256:a30942076975eb8194e9d860b2a9f40b69c7fccb5727802d7d3bb8fafb636eb3 0.0s done
+#32 exporting attestation manifest sha256:443302d4ee4ef8d6c4bcffbfbbb5e2878966b6816e053dc7a1e684629354be5d 0.0s done
+#32 exporting manifest list sha256:b3d2997215e44b60b5fd5992b9d4ad57673527863439c96e1f9a12811e5d75fa 0.0s done
+#32 naming to docker.io/library/assessment9-worker:latest done
+#32 unpacking to docker.io/library/assessment9-worker:latest 0.0s done
+#32 DONE 0.4s
+
+#33 [api] resolving provenance for metadata file
+#33 DONE 0.1s
+
+#34 [worker] resolving provenance for metadata file
+#34 DONE 0.0s
+
+#35 [web build 6/6] RUN npm run build
+#35 0.277 
+#35 0.277 > build
+#35 0.277 > next build
+#35 0.277 
+#35 0.511 ▲ Next.js 16.5.0 (Turbopack)
+#35 0.546 ✓ Running next.config.ts took 35ms
+#35 0.559 - Experiments (use with caution):
+#35 0.559   ⨯ agentUpgrade
+#35 0.559 
+#35 0.582   Creating an optimized production build ...
+#35 3.124 ✓ Compiled successfully in 2.5s
+#35 3.128   Running TypeScript ...
+#35 5.190   Finished TypeScript in 2.1s ...
+#35 5.192   Collecting page data using 4 workers ...
+#35 5.395   Generating static pages using 4 workers (0/3) ...
+#35 5.527 ✓ Generating static pages using 4 workers (3/3) in 132ms
+#35 5.530   Finalizing page optimization ...
+#35 5.634 
+#35 5.635 Route (app)
+#35 5.635 ┌ ○ /
+#35 5.635 └ ○ /_not-found
+#35 5.635 
+#35 5.635 
+#35 5.635 ○  (Static)  prerendered as static content
+#35 5.635 
+#35 DONE 5.7s
+
+#17 [web 2/6] WORKDIR /app
+#17 CACHED
+
+#36 [web stage-1 3/4] COPY --from=build /app/.next/standalone ./
+#36 DONE 0.1s
+
+#37 [web stage-1 4/4] COPY --from=build /app/.next/static ./.next/static
+#37 DONE 0.0s
+
+#38 [web] exporting to image
+#38 exporting layers
+#38 exporting layers 0.9s done
+#38 exporting manifest sha256:da4a3db89060cc174a95b5901d044e014ca305c5e29cfd49ee0dd0d2b13387a3 0.0s done
+#38 exporting config sha256:3b4cd921cf104095bb4dd753cc4a645dabe99b2f4436ef786e69f45fbb5b8741 0.0s done
+#38 exporting attestation manifest sha256:a93f81354b67cd4f9414a2950ce324b69ce14dcc27f14fe93e9af2e2d539f5cd 0.0s done
+#38 exporting manifest list sha256:47755e1d0ea6d32e5e873c2f80ad18117fc965b669a7e9365f96d9b3b4121985 0.0s done
+#38 naming to docker.io/library/assessment9-web:latest done
+#38 unpacking to docker.io/library/assessment9-web:latest
+#38 unpacking to docker.io/library/assessment9-web:latest 0.3s done
+#38 DONE 1.2s
+
+#39 [web] resolving provenance for metadata file
+#39 DONE 0.0s
+ Image assessment9-api Built 
+ Image assessment9-processor Built 
+ Image assessment9-web Built 
+ Image assessment9-worker Built 

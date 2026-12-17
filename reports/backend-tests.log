@@ -1,0 +1,90 @@
+{"requestId":"d505256f-c5be-4c67-878f-d583f298640e","method":"POST","route":"/auth/register","status":201,"ms":46}
+{"requestId":"9e35e0f6-dc31-442b-9cab-24ade864c723","method":"GET","route":"/me","status":200,"ms":2}
+{"requestId":"c63a4667-19c2-42fb-beb5-98df4fc2477b","method":"POST","route":"/auth/register","status":201,"ms":25}
+{"requestId":"b6e43cce-0a8b-46c8-8bd6-5e2fa43c0f2c","method":"GET","route":"/me","status":200,"ms":1}
+{"requestId":"1b111b6c-e91c-47e8-b62d-3d4f606eabf1","method":"POST","route":"/auth/register","status":201,"ms":26}
+{"requestId":"a82efdbd-cee2-4ea6-8d44-10a6b28f9fe7","method":"GET","route":"/me","status":200,"ms":0}
+{"requestId":"2fae1094-3a72-42b8-9ce2-61cf0b441356","method":"POST","route":"/members","status":204,"ms":2}
+{"requestId":"915cfde6-799c-44c6-a8c6-aea7d578439c","method":"POST","route":"/resources/:kind","status":201,"ms":2}
+{"requestId":"19f8ff0e-ba5a-426f-8db9-0ea2f433c066","method":"GET","status":401,"ms":0}
+{"requestId":"b7af7b82-ec03-4a73-a4dc-22257a7e4b59","method":"GET","status":404,"ms":1}
+{"requestId":"d4244073-df69-4a3b-96ba-d1d7a5490189","method":"GET","route":"/resources/:kind/:id","status":404,"ms":1}
+{"requestId":"6f25f28e-7175-4d26-9885-663773094c74","method":"GET","status":404,"ms":1}
+{"requestId":"2509fe55-8c91-4593-930f-31e9e89747a0","method":"GET","route":"/audit","status":403,"ms":2}
+✔ authentication and cross-tenant isolation (151.2545ms)
+{"requestId":"94524e4e-f0e0-4671-a730-c56d66dda2fc","method":"POST","route":"/resources/:kind","status":400,"ms":2}
+✔ rejects malformed and oversized workflows (8.3346ms)
+{"requestId":"35abbcd9-c58d-46fb-b783-0666bf7bd4c1","method":"POST","route":"/resources/:kind","status":201,"ms":1}
+{"requestId":"a3ab28dc-72b2-4c43-bcbb-50c6936bbb28","method":"POST","route":"/execute/:kind/:id","status":202,"ms":1}
+{"requestId":"a66d50c7-84e3-4e24-a40e-264a764eb075","method":"POST","route":"/execute/:kind/:id","status":202,"ms":1}
+{"requestId":"cb9356b4-f139-4418-bcfe-70473ff839f4","method":"GET","route":"/approvals","status":200,"ms":1}
+{"requestId":"39088b8a-71d4-4775-8dcb-4f4cb328103d","method":"POST","route":"/approvals/:id/:position","status":403,"ms":0}
+{"requestId":"256c4bfa-5a5c-4a74-ad7a-6c327c3c772a","method":"POST","route":"/approvals/:id/:position","status":204,"ms":1}
+{"requestId":"9b793cb9-0dcc-495a-a285-b403c1f5b747","method":"POST","route":"/approvals/:id/:position","status":409,"ms":1}
+{"requestId":"ec3028f2-38c9-48bf-85d6-57720abc802f","method":"GET","route":"/executions/:id","status":200,"ms":1}
+✔ approval resumes a persisted run and retries return the same execution (22.8541ms)
+{"requestId":"fd2ece5a-e2be-48ba-815a-d0f8937f624c","method":"POST","route":"/resources/:kind","status":201,"ms":1}
+{"requestId":"ee926e9b-3b34-43e8-b096-fa0ac5f40210","method":"POST","route":"/resources/:kind","status":201,"ms":0}
+{"requestId":"74176b92-38dd-41a0-b7d8-b517a4d95a50","method":"POST","route":"/execute/:kind/:id","status":202,"ms":1}
+{"requestId":"b6e10fa9-d098-4006-b8da-abf7297d1bd7","method":"GET","route":"/executions/:id","status":200,"ms":0}
+{"requestId":"54878028-0ed6-441f-913f-f4882e216b0a","method":"PATCH","route":"/usage","status":204,"ms":2}
+{"requestId":"519edc0b-95e1-4d2a-968e-1997bc79fff4","method":"POST","route":"/execute/:kind/:id","status":202,"ms":1}
+{"requestId":"ddf43e36-cdc2-48b5-b669-2478302d73cf","method":"GET","route":"/executions/:id","status":200,"ms":0}
+{"requestId":"2ad59d12-796b-4d66-9cbd-2daaec810734","method":"PATCH","route":"/usage","status":204,"ms":2}
+{"requestId":"64f0ad9a-0964-4862-b3d2-091f51058663","method":"POST","route":"/execute/:kind/:id","status":202,"ms":1}
+{"requestId":"fb71f31d-46cf-4c76-8576-8d98396a3fc1","method":"GET","route":"/executions/:id","status":200,"ms":0}
+✔ tool allowlist and quota stop execution before side effects (29.6187ms)
+{"requestId":"13aaa068-8b75-418d-806d-b11ee6c3fca9","method":"POST","route":"/resources/:kind","status":201,"ms":0}
+{"requestId":"c608fc9c-249a-41a9-a49f-1cfc248a750d","method":"PUT","route":"/tools/:id/secret","status":403,"ms":0}
+{"requestId":"72154863-4b37-4407-b7e6-9a95a49b20ba","method":"PUT","route":"/tools/:id/secret","status":204,"ms":3}
+{"requestId":"1d469cda-33e9-4ca4-86f2-5d7f8745d52f","method":"GET","route":"/resources/:kind/:id","status":200,"ms":1}
+✔ credential storage encrypts values and omits them from resource responses (11.4027ms)
+{"requestId":"3197d0fa-47ff-46b6-973c-3c3b83a98c03","method":"POST","route":"/keys","status":201,"ms":1}
+{"requestId":"745625db-9206-432c-a35e-6716273a665d","method":"GET","route":"/executions","status":200,"ms":1}
+{"requestId":"e1438e21-689e-4a09-812a-a63a01d17cca","method":"GET","status":404,"ms":1}
+{"requestId":"c5071650-4022-4e85-b731-cdd6ccd67a30","method":"PATCH","status":403,"ms":0}
+{"requestId":"feee12ec-2a6f-47fb-9c94-03c2bef7bc07","method":"DELETE","route":"/keys/:id","status":204,"ms":0}
+{"requestId":"0c7e93c4-0034-419f-9f4e-02cb40748359","method":"GET","status":401,"ms":0}
+✔ scoped keys are tenant-bound, read-only, and immediately revocable (12.2576ms)
+{"requestId":"d58dcd79-fb9d-47fd-840f-a8d576d8760a","method":"POST","route":"/auth/login","status":200,"ms":25}
+{"requestId":"b3a7a468-9749-47be-8145-02e025f2815d","method":"POST","route":"/auth/refresh","status":200,"ms":1}
+{"requestId":"86b38177-cec9-4e87-9c2f-679909b1cc4e","method":"GET","status":401,"ms":0}
+{"requestId":"24efec45-74b8-4466-889d-5d83c578a287","method":"POST","route":"/auth/logout","status":204,"ms":1}
+{"requestId":"68d9bbef-db9e-4693-b425-a0120e6f51f3","method":"GET","status":401,"ms":0}
+✔ session refresh revokes old token and logout revokes its replacement (34.9147ms)
+{"requestId":"327b3d48-abeb-470a-9738-8655b1333868","method":"POST","route":"/resources/:kind","status":201,"ms":1}
+{"requestId":"b9dc38eb-a734-4c30-baab-9f4a39fe687a","method":"POST","route":"/versions/:id","status":201,"ms":2}
+{"requestId":"071ac3de-78a0-4bb9-863c-511a0e30b3e5","method":"POST","route":"/versions/:id","status":201,"ms":2}
+{"requestId":"6adbeca3-28d8-4512-b0f9-c418c346a2a1","method":"GET","route":"/versions/:id","status":200,"ms":1}
+{"requestId":"35e8907e-b4fc-452e-913f-de9135c877fe","method":"POST","route":"/versions/:id/reviews/:review","status":403,"ms":1}
+{"requestId":"d026c133-ec0f-45d7-b41e-dfa2290e3955","method":"POST","route":"/versions/:id/reviews/:review","status":200,"ms":1}
+{"requestId":"229e460d-ca0c-40a5-acc9-53878421ee2d","method":"GET","route":"/versions/:id","status":200,"ms":0}
+{"requestId":"30795591-e7a0-4f62-91d8-16365a457173","method":"POST","route":"/versions/:id/reviews/:review","status":409,"ms":0}
+{"requestId":"a24ab213-87d0-49b6-82e1-ffadcb597807","method":"POST","route":"/versions/:id","status":201,"ms":1}
+{"requestId":"da2a87bc-d820-41c0-a6eb-467dc42ffb3a","method":"POST","route":"/versions/:id/reviews/:review","status":200,"ms":1}
+{"requestId":"a4cced8c-1b1a-490e-9f0b-a27aca134afe","method":"GET","route":"/versions/:id","status":200,"ms":1}
+✔ prompt review gates publication and rejects stale proposals (25.8165ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 872.8045
+ℹ start of coverage report
+ℹ -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ file         | line % | branch % | funcs % | uncovered lines
+ℹ -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ backend      |        |          |         | 
+ℹ  src         |        |          |         | 
+ℹ   api.ts     |  74.64 |    75.44 |   67.69 | 47-49 95-96 138-139 156-157 160-161 187-188 204-212 215-219 245-257 282-284 307-308 326-343 346-361 364-369 372-373 395-412 415-424 455-460 472-473
+ℹ   auth.ts    |  95.00 |    60.00 |  100.00 | 31-32
+ℹ   db.ts      |  66.20 |    83.33 |   80.00 | 12-35
+ℹ   engine.ts  |  65.79 |    51.35 |   55.56 | 6-17 19-28 69-70 72-73 94 96 99-100 102-110
+ℹ   openapi.ts | 100.00 |   100.00 |  100.00 | 
+ℹ   policy.ts  |  91.67 |    73.68 |  100.00 | 20-21 32
+ℹ -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ all files    |  76.21 |    71.84 |   72.28 | 
+ℹ -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ end of coverage report
